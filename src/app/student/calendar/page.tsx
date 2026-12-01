@@ -13,7 +13,7 @@ import {
   Camera,
   CheckCircle2,
 } from "lucide-react";
-import { DEMO_STUDENTS } from "@/lib/mock-data";
+import { getStudentsByBoard } from "@/lib/mock-data";
 import { useBoard } from "@/lib/board-context";
 
 interface CalendarEvent {
@@ -30,7 +30,7 @@ interface CalendarEvent {
 export default function StudentCalendarPage() {
   const { board, getBoardName, getSchoolName } = useBoard();
   const isState = board === "state";
-  const student = isState ? (DEMO_STUDENTS.find((s) => s.board === "state") || DEMO_STUDENTS[0]) : DEMO_STUDENTS[0];
+  const student = getStudentsByBoard(board)[0];
 
   const events: CalendarEvent[] = [
     {

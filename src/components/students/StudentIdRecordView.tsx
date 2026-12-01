@@ -80,7 +80,7 @@ export default function StudentIdRecordView({
                   Swamy Vivekananda Vidya Kendra Trust
                 </span>
                 <h2 className="text-xs font-black tracking-tight text-white truncate">
-                  SRI VIVEKANANDA VIDYA KENDRA
+                  {isState ? "SWAMY VIVEKANANDA VIDYA KENDRA" : "SRI VIVEKANANDA VIDYA KENDRA"}
                 </h2>
                 <span className="text-[10px] text-slate-400 block">Hoskote, Bengaluru Rural – 562114</span>
               </div>

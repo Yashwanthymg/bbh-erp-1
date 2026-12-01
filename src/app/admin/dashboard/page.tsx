@@ -21,7 +21,7 @@ import {
   PhoneCall,
   IdCard,
 } from "lucide-react";
-import { DEMO_STUDENTS, DEMO_ANNOUNCEMENTS } from "@/lib/mock-data";
+import { getStudentsByBoard } from "@/lib/mock-data";
 import StudentQrCode from "@/components/students/StudentQrCode";
 import { useBoard } from "@/lib/board-context";
 
@@ -47,7 +47,7 @@ export default function AdminDashboard() {
       userName={adminName}
       userRole={adminRole}
       userHumanId={adminId}
-      institutionName={`Sri Vivekananda Vidya Kendra (${isState ? "State Board" : "CBSE"})`}
+      institutionName={isState ? "Swamy Vivekananda Vidya Kendra (State Board)" : "Sri Vivekananda Vidya Kendra (CBSE)"}
       academicYear="AY-2026-2027"
     >
       {/* Top Banner */}
@@ -289,7 +289,7 @@ export default function AdminDashboard() {
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100 text-slate-700">
-              {DEMO_STUDENTS.map((stu) => (
+              {getStudentsByBoard(board).slice(0, 10).map((stu) => (
                 <tr key={stu.id} className="hover:bg-slate-50/70 transition-colors">
                   <td className="p-4">
                     <span className="font-bold text-slate-900 block">{stu.fullName}</span>

@@ -231,16 +231,19 @@ function LoginFormContent({
         <div className="bg-white py-8 px-6 shadow-xl shadow-slate-200/50 rounded-3xl sm:px-10 border border-slate-200">
           {/* Header */}
           <div className="text-center mb-6">
-            <Link href="/" title="Sri Vivekananda Vidya Kendra">
+            <Link
+              href="/"
+              title={activeBoard === "state" ? "Swamy Vivekananda Vidya Kendra" : "Sri Vivekananda Vidya Kendra"}
+            >
               <img
                 src="/images/svvk-logo.png"
-                alt="Sri Vivekananda Vidya Kendra"
+                alt={activeBoard === "state" ? "Swamy Vivekananda Vidya Kendra" : "Sri Vivekananda Vidya Kendra"}
                 className="mx-auto w-16 h-16 rounded-full object-contain mb-2.5 border-2 border-amber-500/40 shadow-md bg-amber-50/70"
               />
             </Link>
             <p className="text-[10px] font-bold tracking-widest text-amber-800">॥ विद्या ददाति विनयम् ॥</p>
             <h1 className="text-sm font-black tracking-tight text-slate-900 uppercase">
-              Sri Vivekananda Vidya Kendra
+              {activeBoard === "state" ? "Swamy Vivekananda Vidya Kendra" : "Sri Vivekananda Vidya Kendra"}
             </h1>
             <p className="text-[10px] text-slate-500 font-medium mb-3">
               Managed by Swamy Vivekananda Vidya Kendra Trust • Hoskote

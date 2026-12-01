@@ -32,7 +32,7 @@ import {
   Compass,
   Cpu,
 } from "lucide-react";
-import { DEMO_STUDENTS } from "@/lib/mock-data";
+import { getStudentsByBoard } from "@/lib/mock-data";
 import { useBoard } from "@/lib/board-context";
 
 // ==========================================
@@ -571,9 +571,7 @@ type ActiveGameType =
 export default function StudentGamesPage() {
   const { board, getBoardName, getSchoolName } = useBoard();
   const isState = board === "state";
-  const student = isState
-    ? DEMO_STUDENTS.find((s) => s.board === "state") || DEMO_STUDENTS[0]
-    : DEMO_STUDENTS[0];
+  const student = getStudentsByBoard(board)[0];
 
   const [activeGame, setActiveGame] = useState<ActiveGameType>("VEDIC_MATH");
 
@@ -2097,7 +2095,7 @@ export default function StudentGamesPage() {
                   Swamy Vivekananda Vidya Kendra Trust
                 </span>
                 <h2 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">
-                  SRI VIVEKANANDA VIDYA KENDRA
+                  {isState ? "SWAMY VIVEKANANDA VIDYA KENDRA" : "SRI VIVEKANANDA VIDYA KENDRA"}
                 </h2>
                 <p className="text-[11px] text-slate-600 font-medium">
                   Hoskote, Bengaluru Rural – 562114 • {getBoardName()}
@@ -2194,7 +2192,7 @@ export default function StudentGamesPage() {
                     Principal / Coordinator
                   </span>
                   <span className="text-[10px] text-slate-400">
-                    Sri Vivekananda Vidya Kendra
+                    {isState ? "Swamy Vivekananda Vidya Kendra" : "Sri Vivekananda Vidya Kendra"}
                   </span>
                 </div>
               </div>

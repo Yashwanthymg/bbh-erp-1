@@ -4,6 +4,7 @@ import {
   CBSE_ACADEMIC_REPORT,
   DemoStudentDetail,
   DemoStudentTransport,
+  inferStudentBoard,
 } from "./mock-data";
 import { ROSTER_STUDENTS, RosterUser } from "./school-roster";
 import { BoardSlug, UserSessionPayload } from "./types";
@@ -189,11 +190,13 @@ export function mapRosterStudentToDetail(rs: RosterUser, idx: number): DemoStude
 }
 
 /**
- * Returns the combined unified registry of official Excel roster students + demo/imported students.
+ * Returns the combined unified registry of official Excel roster students + demo/imported students,
+ * optionally filtered by board ("state" | "cbse") so CBSE and State Board records never mix.
  */
-export function getAllRegistryStudents() {
-  const rosterMapped = ROSTER_STUDENTS.map((rs, idx) => mapRosterStudentToDetail(rs, idx));
-  return [...rosterMapped, ...DEMO_STUDENTS];
+export function getAllRegistryStudents(board?: BoardSlug) {
+  const realStudents = DEMO_STUDENTS.filter((s: any) => s.id !== "stu-state-001");
+  if (!board) return realStudents;
+  return realStudents.filter((s: any) => inferStudentBoard(s) === board);
 }
 
 /**
@@ -215,11 +218,12 @@ export function buildCompleteStudentProfile(
 
   const isState = board === "state";
   const className = raw.className || (isState ? "Standard 8" : "Class 10");
-  const section = raw.section || (isState ? "EM" : "A");
+  const section = raw.section ?? (isState ? "" : "A");
+  const stdLabel = String(raw.standardRaw || className).toUpperCase();
   const medium =
-    section === "KM"
+    section === "KM" || stdLabel.endsWith("KM")
       ? "Kannada Medium (KM)"
-      : section === "EM"
+      : section === "EM" || stdLabel.endsWith("EM")
       ? "English Medium (EM)"
       : "English Medium";
 
@@ -393,7 +397,9 @@ export function buildCompleteStudentProfile(
     boardFullName: isState
       ? "Karnataka State Board (KSEAB / DSERT)"
       : "Central Board of Secondary Education (CBSE Affil: 830680)",
-    campus: "Sri Vivekananda Vidya Kendra • Hoskote, Bengaluru Rural – 562114",
+    campus: isState
+      ? "Swamy Vivekananda Vidya Kendra • Hoskote, Bengaluru Rural – 562114"
+      : "Sri Vivekananda Vidya Kendra • Hoskote, Bengaluru Rural – 562114",
     classTeacher: isState ? "Sri Ramesh Gowda (Senior Faculty)" : "Ms. Ananya Sharma (PGT Faculty)",
     dob: raw.dob || "2012-05-18",
     gender: raw.gender || "Male",

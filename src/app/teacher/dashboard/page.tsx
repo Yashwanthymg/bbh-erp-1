@@ -55,7 +55,7 @@ export default function TeacherDashboard() {
       userName={teacherName}
       userRole={teacherRole}
       userHumanId={teacherId}
-      institutionName={`Sri Vivekananda Vidya Kendra (${isState ? "State Board" : "CBSE"})`}
+      institutionName={isState ? "Swamy Vivekananda Vidya Kendra (State Board)" : "Sri Vivekananda Vidya Kendra (CBSE)"}
       academicYear="AY-2026-2027"
     >
       {/* Top Banner */}

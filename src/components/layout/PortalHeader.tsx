@@ -41,7 +41,7 @@ export default function PortalHeader({
 
   const isState = boardContext.board === "state";
   const defaultInstName = isState
-    ? "Sri Vivekananda Vidya Kendra (Karnataka State Board)"
+    ? "Swamy Vivekananda Vidya Kendra (Karnataka State Board)"
     : "Sri Vivekananda Vidya Kendra (CBSE - Affiliation 830680)";
   const institutionName = (!propInstitutionName || propInstitutionName.includes("DPS"))
     ? defaultInstName

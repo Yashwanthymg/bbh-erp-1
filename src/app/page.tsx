@@ -185,7 +185,7 @@ export default function UnifiedHomePage() {
                     State Board Portal
                   </h3>
                   <p className="text-xs text-slate-500 mt-1">
-                    Sri Vivekananda Vidya Kendra · State Board Division · Hoskote
+                    Swamy Vivekananda Vidya Kendra · State Board Division · Hoskote
                   </p>
                 </div>
 
@@ -251,10 +251,15 @@ export default function UnifiedHomePage() {
                 {/* Main Action Button */}
                 <Link
                   href="/state"
-                  className="w-full flex items-center justify-center gap-2 py-3.5 px-6 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-700 hover:from-emerald-700 hover:to-teal-800 text-white font-bold text-sm transition-all shadow-md shadow-emerald-700/20 group-hover:scale-[1.01]"
+                  className="w-full flex flex-col items-center justify-center gap-0.5 py-3 px-6 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-700 hover:from-emerald-700 hover:to-teal-800 text-white transition-all shadow-md shadow-emerald-700/20 group-hover:scale-[1.01] text-center"
                 >
-                  <span>Explore State Board Portal</span>
-                  <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                  <span className="text-[11px] font-semibold tracking-wide text-emerald-100 leading-tight">
+                    Swamy Vivekananda Vidya Kendra
+                  </span>
+                  <span className="inline-flex items-center justify-center gap-2 font-bold text-sm leading-tight">
+                    <span>Explore State Board Portal</span>
+                    <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                  </span>
                 </Link>
               </div>
             </div>
@@ -347,10 +352,15 @@ export default function UnifiedHomePage() {
                 {/* Main Action Button */}
                 <Link
                   href="/cbse"
-                  className="w-full flex items-center justify-center gap-2 py-3.5 px-6 rounded-2xl bg-gradient-to-r from-blue-600 to-indigo-700 hover:from-blue-700 hover:to-indigo-800 text-white font-bold text-sm transition-all shadow-md shadow-blue-700/20 group-hover:scale-[1.01]"
+                  className="w-full flex flex-col items-center justify-center gap-0.5 py-3 px-6 rounded-2xl bg-gradient-to-r from-blue-600 to-indigo-700 hover:from-blue-700 hover:to-indigo-800 text-white transition-all shadow-md shadow-blue-700/20 group-hover:scale-[1.01] text-center"
                 >
-                  <span>Explore CBSE Board Portal</span>
-                  <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                  <span className="text-[11px] font-semibold tracking-wide text-blue-100 leading-tight">
+                    Sri Vivekananda Vidya Kendra
+                  </span>
+                  <span className="inline-flex items-center justify-center gap-2 font-bold text-sm leading-tight">
+                    <span>Explore CBSE Board Portal</span>
+                    <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                  </span>
                 </Link>
               </div>
             </div>

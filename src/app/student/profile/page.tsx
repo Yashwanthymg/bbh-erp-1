@@ -38,7 +38,7 @@ export default function StudentProfilePage() {
       userName={profile.fullName}
       userRole={`Student • ${profile.className}-${profile.section}`}
       userHumanId={profile.humanId}
-      institutionName={`Sri Vivekananda Vidya Kendra (${isState ? "State Board" : "CBSE"})`}
+      institutionName={isState ? "Swamy Vivekananda Vidya Kendra (State Board)" : "Sri Vivekananda Vidya Kendra (CBSE)"}
       academicYear={profile.academicYear}
     >
       {/* Top Page Header */}

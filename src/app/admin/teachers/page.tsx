@@ -4,10 +4,12 @@ import React, { useState } from "react";
 import PortalLayout from "@/components/layout/PortalLayout";
 import { Briefcase, Plus, CheckCircle2, Phone, Mail, Award, Clock, Search, Filter, GraduationCap, Building2, ChevronLeft, ChevronRight, Users, Shield } from "lucide-react";
 import { IMPORTED_STAFF } from "@/lib/imported-staff";
-import { DEMO_USERS } from "@/lib/mock-data";
-import { ROSTER_TEACHERS } from "@/lib/school-roster";
+import { STATE_IMPORTED_STAFF } from "@/lib/state-staff";
+import { useBoard } from "@/lib/board-context";
 
 export default function AdminTeachersPage() {
+  const { board } = useBoard();
+  const isState = board === "state";
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedDept, setSelectedDept] = useState<string>("ALL");
   const [currentPage, setCurrentPage] = useState(1);
@@ -16,40 +18,23 @@ export default function AdminTeachersPage() {
   const [name, setName] = useState("");
   const [subject, setSubject] = useState("");
 
-  // Merge official SVVK teachers from teachers.csv and staff
-  const allStaffMembers = [
-    ...ROSTER_TEACHERS.map((t) => ({
-      id: t.id,
-      humanId: t.schoolId,
-      fullName: t.name,
-      role: t.designation || "Faculty",
-      department: t.designation?.includes("TGT") ? "Secondary (TGT)" : t.designation?.includes("PRT") ? "Primary (PRT)" : "Academics",
-      categoryLabel: "Official Faculty (SVVK)",
-      designation: t.designation || "Teacher",
-      qualification: "B.Ed / M.A / B.Sc",
-      dob: "1985-06-12",
-      phone: "+91 98450 12000",
-      email: t.email,
-      address: "Hoskote, Bengaluru Rural",
-      status: "Active Staff",
-    })),
-    // Include the 148 imported staff from Staff_List.xlsx
-    ...IMPORTED_STAFF.map((s) => ({
-      id: s.id,
-      humanId: s.humanId,
-      fullName: s.name,
-      role: s.rawRole,
-      department: s.department,
-      categoryLabel: s.categoryLabel,
-      designation: s.designation,
-      qualification: s.qualification,
-      dob: s.dob,
-      phone: s.phone,
-      email: s.email,
-      address: s.address,
-      status: "Active Staff",
-    })),
-  ];
+  // Strictly separate State Board staff vs CBSE staff (real data only)
+  const boardStaff = isState ? STATE_IMPORTED_STAFF : IMPORTED_STAFF;
+  const allStaffMembers = boardStaff.map((s) => ({
+    id: s.id,
+    humanId: s.humanId,
+    fullName: s.name,
+    role: s.rawRole,
+    department: s.department,
+    categoryLabel: s.categoryLabel,
+    designation: s.designation,
+    qualification: s.qualification,
+    dob: s.dob,
+    phone: s.phone,
+    email: s.email,
+    address: s.address,
+    status: "Active Staff",
+  }));
 
   // Filter staff by search and department
   const filtered = allStaffMembers.filter((s) => {
@@ -77,10 +62,10 @@ export default function AdminTeachersPage() {
   return (
     <PortalLayout
       portal="admin"
-      userName="Dr. Sunitha Radhakrishnan"
-      userRole="Principal & School Admin"
-      userHumanId="ADM-INS000001-000001"
-      institutionName="DPS Bengaluru North"
+      userName={isState ? "Shri Mahadevappa Kulkarni" : "Dr. Sunitha Radhakrishnan"}
+      userRole={isState ? "Headmaster & State Board Admin" : "Principal & CBSE Admin"}
+      userHumanId={isState ? "ADM-STATE-000001" : "ADM-CBSE-000001"}
+      institutionName={isState ? "Swamy Vivekananda Vidya Kendra (State Board)" : "Sri Vivekananda Vidya Kendra (CBSE)"}
       academicYear="AY-2026-2027"
     >
       {/* Top Header */}
@@ -93,7 +78,9 @@ export default function AdminTeachersPage() {
             </span>
           </div>
           <p className="text-xs text-slate-500 mt-1">
-            Complete personnel directory imported from Staff_List.xlsx with qualifications, designations, and biometric IDs.
+            {isState
+              ? "Complete State Board personnel directory with qualifications, designations, and biometric IDs."
+              : "Complete CBSE personnel directory with qualifications, designations, and biometric IDs."}
           </p>
         </div>
         <button
@@ -234,6 +221,12 @@ export default function AdminTeachersPage() {
                   <Mail className="w-3.5 h-3.5 text-slate-400 shrink-0" />
                   <span className="truncate">{t.email}</span>
                 </div>
+                {t.address && (
+                  <div className="flex items-center gap-2 text-[11px] text-slate-500">
+                    <Building2 className="w-3.5 h-3.5 text-slate-400 shrink-0" />
+                    <span className="truncate">{t.address}</span>
+                  </div>
+                )}
               </div>
             </div>
 

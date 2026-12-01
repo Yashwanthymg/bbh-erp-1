@@ -1,12 +1,16 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getSession } from "@/lib/auth";
-import { DEMO_STUDENTS } from "@/lib/mock-data";
+import { getStudentsByBoard } from "@/lib/mock-data";
 
 export async function GET(req: NextRequest) {
   const session = await getSession(req);
+  const activeBoard =
+    session?.board ||
+    (req.cookies.get("school_erp_board")?.value === "state" ? "state" : "cbse");
+  const boardStudents = getStudentsByBoard(activeBoard);
 
-  // Default to student 0 (Aarav Kashyap) if not specified or session matches
-  const student = DEMO_STUDENTS.find((s) => s.humanId === session?.humanId) || DEMO_STUDENTS[0];
+  // Match student within their active board only
+  const student = boardStudents.find((s) => s.humanId === session?.humanId) || boardStudents[0];
 
   if (!student.transport || !student.transport.opted) {
     return NextResponse.json({

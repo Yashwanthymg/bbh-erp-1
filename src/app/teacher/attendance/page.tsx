@@ -1,17 +1,26 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import PortalLayout from "@/components/layout/PortalLayout";
 import { CheckSquare, CheckCircle2, UserCheck, AlertCircle } from "lucide-react";
-import { DEMO_STUDENTS } from "@/lib/mock-data";
+import { getStudentsByBoard } from "@/lib/mock-data";
+import { useBoard } from "@/lib/board-context";
 
 export default function TeacherAttendancePage() {
-  const [students, setStudents] = useState(
-    DEMO_STUDENTS.map((s, idx) => ({
+  const { board } = useBoard();
+  const isState = board === "state";
+
+  const buildStudents = (b: "state" | "cbse") =>
+    getStudentsByBoard(b).map((s, idx) => ({
       ...s,
       status: idx === 4 ? "ABSENT" : "PRESENT",
-    }))
-  );
+    }));
+
+  const [students, setStudents] = useState(() => buildStudents(board));
+
+  useEffect(() => {
+    setStudents(buildStudents(board));
+  }, [board]);
 
   const [saved, setSaved] = useState(false);
 
@@ -39,10 +48,10 @@ export default function TeacherAttendancePage() {
   return (
     <PortalLayout
       portal="teacher"
-      userName="Ms. Ananya Sharma"
-      userRole="Senior Mathematics Faculty & Class 10-A In-Charge"
-      userHumanId="TCH-INS000001-000001"
-      institutionName="DPS Bengaluru North"
+      userName={isState ? "Shri Ramesh Gowda" : "Ms. Ananya Sharma"}
+      userRole={isState ? "Faculty • Kannada First Language & CCE Evaluator" : "Senior Mathematics Faculty & Class 10-A In-Charge"}
+      userHumanId={isState ? "TCH-STATE-000001" : "TCH-CBSE-000001"}
+      institutionName={isState ? "Swamy Vivekananda Vidya Kendra (State Board)" : "Sri Vivekananda Vidya Kendra (CBSE)"}
       academicYear="AY-2026-2027"
     >
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">

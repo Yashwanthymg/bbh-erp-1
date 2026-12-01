@@ -62,7 +62,7 @@ export default function AdminAcademicsPage() {
       userName={adminName}
       userRole={adminRole}
       userHumanId={adminId}
-      institutionName={`Sri Vivekananda Vidya Kendra (${isState ? "State Board" : "CBSE"})`}
+      institutionName={isState ? "Swamy Vivekananda Vidya Kendra (State Board)" : "Sri Vivekananda Vidya Kendra (CBSE)"}
       academicYear="AY-2026-2027"
     >
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">

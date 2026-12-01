@@ -1,19 +1,28 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import PortalLayout from "@/components/layout/PortalLayout";
 import { CheckSquare, CheckCircle2, PhoneCall, QrCode, Filter, AlertTriangle } from "lucide-react";
-import { DEMO_STUDENTS } from "@/lib/mock-data";
+import { getStudentsByBoard } from "@/lib/mock-data";
+import { useBoard } from "@/lib/board-context";
 
 export default function AdminAttendancePage() {
-  const [attendanceRecords, setAttendanceRecords] = useState(
-    DEMO_STUDENTS.map((s, idx) => ({
+  const { board } = useBoard();
+  const isState = board === "state";
+
+  const buildRecords = (b: "state" | "cbse") =>
+    getStudentsByBoard(b).map((s, idx) => ({
       ...s,
-      status: idx === 4 ? "ABSENT" : "PRESENT", // Karan Johar Patel marked absent for demo
+      status: idx === 4 ? "ABSENT" : "PRESENT",
       mode: "RFID_GATEWAY_PUNCH",
       punchTime: idx === 4 ? "--:--" : "08:24 AM",
-    }))
-  );
+    }));
+
+  const [attendanceRecords, setAttendanceRecords] = useState(() => buildRecords(board));
+
+  useEffect(() => {
+    setAttendanceRecords(buildRecords(board));
+  }, [board]);
 
   const [notificationSent, setNotificationSent] = useState(false);
 
@@ -39,10 +48,10 @@ export default function AdminAttendancePage() {
   return (
     <PortalLayout
       portal="admin"
-      userName="Dr. Sunitha Radhakrishnan"
-      userRole="Principal & School Admin"
-      userHumanId="ADM-INS000001-000001"
-      institutionName="DPS Bengaluru North"
+      userName={isState ? "Shri Mahadevappa Kulkarni" : "Dr. Sunitha Radhakrishnan"}
+      userRole={isState ? "Headmaster & State Board Admin" : "Principal & CBSE Admin"}
+      userHumanId={isState ? "ADM-STATE-000001" : "ADM-CBSE-000001"}
+      institutionName={isState ? "Swamy Vivekananda Vidya Kendra (State Board)" : "Sri Vivekananda Vidya Kendra (CBSE)"}
       academicYear="AY-2026-2027"
     >
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">

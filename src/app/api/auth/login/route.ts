@@ -100,7 +100,11 @@ export async function POST(req: NextRequest) {
       ? demoUser.designation
       : (rosterUser!.designation || (rosterUser!.role === "STUDENT" ? rosterUser!.classNameWithSec : "Faculty"));
     const institutionId = demoUser ? demoUser.institutionId : (effectiveBoard === "state" ? "inst-state" : "inst-cbse");
-    const institutionName = demoUser ? demoUser.institutionName : "Sri Vivekananda Vidya Kendra";
+    const institutionName = demoUser
+      ? demoUser.institutionName
+      : effectiveBoard === "state"
+      ? "Swamy Vivekananda Vidya Kendra"
+      : "Sri Vivekananda Vidya Kendra";
 
     // Construct session payload
     const sessionPayload: UserSessionPayload = {

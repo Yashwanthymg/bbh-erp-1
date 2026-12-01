@@ -64,7 +64,7 @@ export const DEMO_INSTITUTIONS: DemoInstitution[] = [
   {
     id: "inst-state",
     code: "INS-STATE-562114",
-    name: "Sri Vivekananda Vidya Kendra (Karnataka State Board)",
+    name: "Swamy Vivekananda Vidya Kendra (Karnataka State Board)",
     groupName: "Swamy Vivekananda Vidya Kendra Trust",
     boardType: "KARNATAKA_STATE_BOARD",
     affiliationNumber: "KSEAB/RECOG/BLR/2026/842",
@@ -84,7 +84,7 @@ export const DEMO_INSTITUTIONS: DemoInstitution[] = [
   {
     id: "inst-003",
     code: "INS-IND-000003",
-    name: "Sri Vivekananda Vidya Kendra (State Board)",
+    name: "Swamy Vivekananda Vidya Kendra (State Board)",
     groupName: "Swamy Vivekananda Vidya Kendra Trust",
     boardType: "KARNATAKA_STATE_BOARD",
     affiliationNumber: "KSEAB/RECOG/BLR/2026/842",
@@ -160,7 +160,7 @@ const BASE_DEMO_USERS: DemoUser[] = [
     lastName: "Singhania",
     phoneNumber: "+91 98450 11223",
     institutionId: "inst-state",
-    institutionName: "Sri Vivekananda Vidya Kendra (State Board)",
+    institutionName: "Swamy Vivekananda Vidya Kendra (State Board)",
     designation: "Managing Trustee (State Board Division)",
     targetPortal: "director",
     board: "state",
@@ -192,7 +192,7 @@ const BASE_DEMO_USERS: DemoUser[] = [
     lastName: "Kulkarni",
     phoneNumber: "+91 98450 99001",
     institutionId: "inst-state",
-    institutionName: "Sri Vivekananda Vidya Kendra (Karnataka State Board)",
+    institutionName: "Swamy Vivekananda Vidya Kendra (Karnataka State Board)",
     designation: "Headmaster & State Board Admin",
     targetPortal: "admin",
     board: "state",
@@ -251,7 +251,7 @@ const BASE_DEMO_USERS: DemoUser[] = [
     lastName: "Kulkarni",
     phoneNumber: "+91 98450 99001",
     institutionId: "inst-state",
-    institutionName: "Sri Vivekananda Vidya Kendra (Karnataka State Board)",
+    institutionName: "Swamy Vivekananda Vidya Kendra (Karnataka State Board)",
     designation: "Headmaster & Admin",
     targetPortal: "admin",
     board: "state",
@@ -268,7 +268,7 @@ const BASE_DEMO_USERS: DemoUser[] = [
     lastName: "Gowda",
     phoneNumber: "+91 98860 45678",
     institutionId: "inst-state",
-    institutionName: "Sri Vivekananda Vidya Kendra (Karnataka State Board)",
+    institutionName: "Swamy Vivekananda Vidya Kendra (Karnataka State Board)",
     designation: "Kannada First Language & State CCE Evaluator",
     targetPortal: "teacher",
     board: "state",
@@ -440,7 +440,7 @@ const BASE_DEMO_USERS: DemoUser[] = [
     lastName: "Kumar",
     phoneNumber: "+91 98440 11042",
     institutionId: "inst-state",
-    institutionName: "Sri Vivekananda Vidya Kendra (Karnataka State Board)",
+    institutionName: "Swamy Vivekananda Vidya Kendra (Karnataka State Board)",
     designation: "Class 8 EM (Karnataka State Board) | Roll #8",
     targetPortal: "student",
     board: "state",
@@ -535,7 +535,7 @@ export interface DemoStudentDetail {
   className: string;
   section: string;
   rollNumber: number;
-  gender: "Male" | "Female";
+  gender: "Male" | "Female" | "Other";
   dob: string;
   bloodGroup: string;
   guardianName: string;
@@ -770,56 +770,159 @@ export const DEMO_TIMETABLE_TODAY = [
   { period: 2, time: "09:15 - 10:00", subject: "Physics", teacher: "Mr. Vikram Hegde", room: "Science Lab 2" },
   { period: 3, time: "10:15 - 11:00", subject: "English Literature", teacher: "Ms. Priya Nair", room: "Room 101" },
   { period: 4, time: "11:00 - 11:45", subject: "Chemistry", teacher: "Dr. Meenakshi Sundaram", room: "Chem Lab" },
-  { period: 5, time: "12:30 - 01:15", subject: "Kannada / Second Lang", teacher: "Mr. Ramesh Bhat", room: "Room 101" },
+  { period: 5, time: "12:30 - 01:15", subject: "Hindi / Sanskrit (CBSE)", teacher: "Ms. Kavitha Rao", room: "Room 101" },
   { period: 6, time: "01:15 - 02:00", subject: "Physical Education", teacher: "Coach Sanjeev", room: "Sports Ground" },
   { period: 7, time: "02:00 - 02:45", subject: "Artificial Intelligence Lab", teacher: "Ms. Sneha Reddy", room: "Computer Lab 3" },
 ];
 
-export const DEMO_ANNOUNCEMENTS = [
+export const DEMO_TIMETABLE_STATE = [
+  { period: 1, time: "08:30 - 09:15", subject: "Kannada (First Language)", teacher: "Mr. Ramesh Gowda", room: "State Block 201" },
+  { period: 2, time: "09:15 - 10:00", subject: "Mathematics (KSEAB)", teacher: "Mrs. Geetha Rajesh K", room: "State Block 201" },
+  { period: 3, time: "10:15 - 11:00", subject: "General Science", teacher: "Mr. Basavaraj Hiremath", room: "State Science Lab" },
+  { period: 4, time: "11:00 - 11:45", subject: "English (Second Language)", teacher: "Ms. Deepa Kulkarni", room: "State Block 201" },
+  { period: 5, time: "12:30 - 01:15", subject: "Social Science (Karnataka)", teacher: "Mr. Maheshappa N", room: "State Block 202" },
+  { period: 6, time: "01:15 - 02:00", subject: "Hindi (Third Language)", teacher: "Mrs. Asha Devi", room: "State Block 201" },
+  { period: 7, time: "02:00 - 02:45", subject: "Physical Education & Yoga", teacher: "Mr. Ningappa S", room: "Playground" },
+];
+
+export function getTimetableByBoard(board: "state" | "cbse") {
+  return board === "state" ? DEMO_TIMETABLE_STATE : DEMO_TIMETABLE_TODAY;
+}
+
+export interface DemoAnnouncement {
+  id: string;
+  board?: "state" | "cbse";
+  title: string;
+  date: string;
+  priority: string;
+  target: string;
+  author: string;
+  content: string;
+}
+
+export const DEMO_ANNOUNCEMENTS: DemoAnnouncement[] = [
   {
     id: "ann-001",
+    board: "cbse",
     title: "CBSE Class 10 & 12 Pre-Board Examination Schedule Released",
     date: "10 Nov 2026",
     priority: "URGENT",
-    target: "Students & Parents",
-    author: "Principal's Desk",
-    content: "The timetable for Pre-Board Summative Assessments is finalized. Hall tickets will be issued digitally through the student portal next Monday.",
+    target: "CBSE Students & Parents",
+    author: "CBSE Principal's Desk",
+    content: "The timetable for CBSE Pre-Board Summative Assessments is finalized. Hall tickets will be issued digitally through the CBSE student portal next Monday.",
   },
   {
     id: "ann-002",
-    title: "Annual Sports Meet 'Pratibha 2026' Inauguration",
+    board: "cbse",
+    title: "CBSE Inter-House Science & AI Exhibition 'Pratibha 2026'",
     date: "08 Nov 2026",
     priority: "NORMAL",
-    target: "All Campuses",
-    author: "Sports Department",
-    content: "The Inter-House Athletic Championships will kick off on November 20th. Track and field trials start tomorrow afternoon.",
+    target: "CBSE Division",
+    author: "CBSE Academic Coordinator",
+    content: "CBSE students from Classes 6 to 10 will present robotics, AI, and NCERT Science models on November 20th.",
   },
   {
     id: "ann-003",
-    title: "Karnataka State Foundation Day (Kannada Rajyotsava) Cultural Exhibition",
+    board: "state",
+    title: "Karnataka State Board (KSEAB) SA-1 & CCE Assessment Circular",
+    date: "09 Nov 2026",
+    priority: "URGENT",
+    target: "State Board Students & Parents",
+    author: "State Board Headmaster's Desk",
+    content: "KSEAB Summative Assessment-1 and Continuous Comprehensive Evaluation (CCE) internal project schedules are now published for EM & KM sections.",
+  },
+  {
+    id: "ann-004",
+    board: "state",
+    title: "Karnataka Rajyotsava & Kannada Sahitya Cultural Exhibition",
     date: "01 Nov 2026",
     priority: "NORMAL",
-    target: "All Institutions",
-    author: "Cultural Committee",
-    content: "Students from all sections showcased traditional Karnataka handicrafts, literature recitations, and historical tableaux.",
+    target: "State Board Division",
+    author: "State Board Cultural Committee",
+    content: "State Board students from EM & KM sections showcased traditional Karnataka handicrafts, Kannada literature recitations, and historical tableaux.",
   },
 ];
 
+export function getAnnouncementsByBoard(board: "state" | "cbse") {
+  return DEMO_ANNOUNCEMENTS.filter((a) => a.board === board);
+}
+
 import { IMPORTED_STUDENTS, IMPORTED_STUDENT_USERS } from "./imported-students";
 import { IMPORTED_STAFF, IMPORTED_STAFF_USERS } from "./imported-staff";
+import { STATE_IMPORTED_STAFF, STATE_IMPORTED_STAFF_USERS } from "./state-staff";
+import { CBSE_CLASSWISE_STUDENTS, CBSE_CLASSWISE_STUDENT_USERS } from "./cbse-students";
 
-export { IMPORTED_STUDENTS, IMPORTED_STAFF };
+export { IMPORTED_STUDENTS, IMPORTED_STAFF, STATE_IMPORTED_STAFF, CBSE_CLASSWISE_STUDENTS };
+
+export function inferStudentBoard(s: {
+  board?: "state" | "cbse";
+  institutionId?: string;
+  section?: string;
+  standardRaw?: string;
+}): "state" | "cbse" {
+  if (s.board === "state" || s.board === "cbse") return s.board;
+  if (s.institutionId === "inst-state" || s.institutionId === "inst-003") return "state";
+  if (s.section === "EM" || s.section === "KM") return "state";
+  if (s.standardRaw && (s.standardRaw.includes("EM") || s.standardRaw.includes("KM"))) return "state";
+  return "cbse";
+}
+
+const ENRICHED_BASE_STUDENTS: DemoStudentDetail[] = BASE_DEMO_STUDENTS.map((s) => {
+  const b = inferStudentBoard(s);
+  return {
+    ...s,
+    board: b,
+    institutionId: b === "state" ? "inst-state" : s.institutionId || "inst-cbse",
+  };
+});
+
+const ENRICHED_IMPORTED_STUDENTS: DemoStudentDetail[] = IMPORTED_STUDENTS.map((s) => {
+  const b = inferStudentBoard(s);
+  return {
+    ...s,
+    board: b,
+    institutionId: b === "state" ? "inst-state" : "inst-cbse",
+  };
+});
+
+const ENRICHED_IMPORTED_STUDENT_USERS: DemoUser[] = IMPORTED_STUDENT_USERS.map((u, idx) => {
+  const stu = IMPORTED_STUDENTS[idx];
+  const b = stu ? inferStudentBoard(stu) : "cbse";
+  return {
+    ...u,
+    board: b,
+    institutionId: b === "state" ? "inst-state" : "inst-cbse",
+    institutionName:
+      b === "state"
+        ? "Swamy Vivekananda Vidya Kendra (Karnataka State Board)"
+        : "Sri Vivekananda Vidya Kendra (CBSE)",
+  };
+});
+
+const ENRICHED_IMPORTED_STAFF_USERS: DemoUser[] = IMPORTED_STAFF_USERS.map((u) => ({
+  ...u,
+  board: "cbse" as const,
+  institutionId: "inst-cbse",
+  institutionName: "Sri Vivekananda Vidya Kendra (CBSE)",
+}));
 
 export const DEMO_USERS: DemoUser[] = [
   ...BASE_DEMO_USERS,
-  ...IMPORTED_STAFF_USERS,
-  ...IMPORTED_STUDENT_USERS,
+  ...ENRICHED_IMPORTED_STAFF_USERS,
+  ...STATE_IMPORTED_STAFF_USERS,
+  ...ENRICHED_IMPORTED_STUDENT_USERS,
+  ...CBSE_CLASSWISE_STUDENT_USERS,
 ];
 
 export const DEMO_STUDENTS: DemoStudentDetail[] = [
-  ...BASE_DEMO_STUDENTS,
-  ...IMPORTED_STUDENTS,
+  ...ENRICHED_BASE_STUDENTS,
+  ...ENRICHED_IMPORTED_STUDENTS,
+  ...CBSE_CLASSWISE_STUDENTS,
 ];
+
+export function getStudentsByBoard(board: "state" | "cbse"): DemoStudentDetail[] {
+  return DEMO_STUDENTS.filter((s) => inferStudentBoard(s) === board);
+}
 
 export interface SubjectEvaluation {
   code: string;
@@ -866,7 +969,7 @@ export const STATE_ACADEMIC_REPORT: BoardAcademicReport = {
   board: "Karnataka State Board",
   boardCode: "KSEAB",
   affiliationNo: "KSEAB/RECOG/BLR/2026/842",
-  schoolName: "Sri Vivekananda Vidya Kendra",
+  schoolName: "Swamy Vivekananda Vidya Kendra",
   campusName: "State Board Campus, Hoskote",
   academicYear: "2026-2027",
   evaluationScheme: "Continuous and Comprehensive Evaluation (CCE - FA1, FA2, SA1, FA3, FA4, SA2)",

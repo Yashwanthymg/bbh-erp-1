@@ -3,8 +3,8 @@
 import React, { useState } from "react";
 import PortalLayout from "@/components/layout/PortalLayout";
 import { Users, Search, Plus, IdCard, ArrowRight, CheckCircle2, FileText, ArrowLeftRight, Sparkles, Filter, ChevronLeft, ChevronRight, Phone, Calendar } from "lucide-react";
-import { DEMO_STUDENTS } from "@/lib/mock-data";
 import { getAllRegistryStudents, buildCompleteStudentProfile } from "@/lib/student-records";
+import { STATE_BOARD_CLASS_ORDER } from "@/lib/imported-students";
 import StudentIdRecordView from "@/components/students/StudentIdRecordView";
 import StudentQrCode from "@/components/students/StudentQrCode";
 import { useBoard } from "@/lib/board-context";
@@ -22,27 +22,18 @@ export default function AdminStudentsPage() {
   const [promotionModal, setPromotionModal] = useState(false);
   const [promotedSuccess, setPromotedSuccess] = useState(false);
 
-  // Unified list of 592 official roster students + demo/imported students with complete fields
-  const ALL_DISPLAY_STUDENTS = getAllRegistryStudents();
+  // Board-isolated list of students (CBSE vs State Board)
+  const ALL_DISPLAY_STUDENTS = getAllRegistryStudents(board);
 
-  // Distinct classes for filter pills
-  const distinctClasses = [
-    "ALL",
-    "Standard 10",
-    "Standard 9",
-    "Standard 8",
-    "Standard 7",
-    "Standard 6",
-    "Standard 5",
-    "Standard 4",
-    "Standard 3",
-    "Standard 2",
-    "Standard 1",
-    "UKG Kreedo",
-    "LKG Kreedo",
-    "Pre-KG Kreedo",
-    "Class 10",
-  ];
+  // Distinct classes for filter pills (classwise order)
+  const distinctClasses = isState
+    ? ["ALL", ...STATE_BOARD_CLASS_ORDER]
+    : ["ALL", ...Array.from(new Set(ALL_DISPLAY_STUDENTS.map((s: any) => s.className).filter(Boolean)))];
+
+  const hasMedium = (s: any, med: "EM" | "KM") => {
+    const label = `${s.standardRaw || ""} ${s.className || ""}`.toUpperCase();
+    return s.section === med || label.endsWith(med);
+  };
 
   const filtered = ALL_DISPLAY_STUDENTS.filter((s: any) => {
     const matchesSearch =
@@ -54,13 +45,12 @@ export default function AdminStudentsPage() {
 
     const matchesClass =
       selectedClass === "ALL" ||
-      s.className === selectedClass ||
-      s.className.startsWith(selectedClass);
+      s.className === selectedClass;
 
     const matchesMedium =
       selectedMedium === "ALL" ||
-      (selectedMedium === "EM" && s.section === "EM") ||
-      (selectedMedium === "KM" && s.section === "KM");
+      (selectedMedium === "EM" && hasMedium(s, "EM")) ||
+      (selectedMedium === "KM" && hasMedium(s, "KM"));
 
     return matchesSearch && matchesClass && matchesMedium;
   });
@@ -69,8 +59,8 @@ export default function AdminStudentsPage() {
   const paginated = filtered.slice((currentPage - 1) * pageSize, currentPage * pageSize);
 
   // Quick stats
-  const emCount = ALL_DISPLAY_STUDENTS.filter((s: any) => s.section === "EM").length;
-  const kmCount = ALL_DISPLAY_STUDENTS.filter((s: any) => s.section === "KM").length;
+  const emCount = ALL_DISPLAY_STUDENTS.filter((s: any) => hasMedium(s, "EM")).length;
+  const kmCount = ALL_DISPLAY_STUDENTS.filter((s: any) => hasMedium(s, "KM")).length;
   const highAttendanceCount = ALL_DISPLAY_STUDENTS.filter((s: any) => s.attendancePct >= 90).length;
 
   const handleBulkPromote = () => {
@@ -91,7 +81,7 @@ export default function AdminStudentsPage() {
       userName={adminName}
       userRole={adminRole}
       userHumanId={adminId}
-      institutionName={`Sri Vivekananda Vidya Kendra (${isState ? "State Board" : "CBSE"})`}
+      institutionName={isState ? "Swamy Vivekananda Vidya Kendra (State Board)" : "Sri Vivekananda Vidya Kendra (CBSE)"}
       academicYear="AY-2026-2027"
     >
       {/* Header */}
@@ -104,7 +94,9 @@ export default function AdminStudentsPage() {
             </span>
           </div>
           <p className="text-xs text-slate-500 mt-1">
-            Complete student directory imported from students.csv with official registration IDs, standards, and digital ID cards.
+            {isState
+              ? "Official State Board student directory arranged classwise from PLAY HOME to Standard 10 (EM & KM) with registration IDs and digital ID cards."
+              : "Complete CBSE student directory with official registration IDs, standards, and digital ID cards."}
           </p>
         </div>
 
@@ -176,7 +168,7 @@ export default function AdminStudentsPage() {
             <span className="text-[11px] font-bold text-slate-400 mr-1 flex items-center gap-1">
               <Filter className="w-3 h-3" /> Filter Class:
             </span>
-            {distinctClasses.slice(0, 8).map((cls) => (
+            {distinctClasses.map((cls) => (
               <button
                 key={cls}
                 onClick={() => { setSelectedClass(cls); setCurrentPage(1); }}
@@ -359,11 +351,11 @@ export default function AdminStudentsPage() {
             <div className="space-y-3 text-xs mb-6 bg-slate-50 p-4 rounded-xl border">
               <div className="flex justify-between">
                 <span>Total Candidates:</span>
-                <strong className="font-mono">{DEMO_STUDENTS.length} Students</strong>
+                <strong className="font-mono">{ALL_DISPLAY_STUDENTS.length} Students</strong>
               </div>
               <div className="flex justify-between text-emerald-600">
                 <span>Eligible for Promotion:</span>
-                <strong className="font-mono">{Math.floor(DEMO_STUDENTS.length * 0.98)} Students</strong>
+                <strong className="font-mono">{Math.floor(ALL_DISPLAY_STUDENTS.length * 0.98)} Students</strong>
               </div>
             </div>
 

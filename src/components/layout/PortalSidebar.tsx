@@ -208,13 +208,13 @@ export default function PortalSidebar({ portal, isOpen = false, onClose }: Porta
           <Link href="/" title="School Homepage">
             <img
               src="/images/svvk-logo.png"
-              alt="Sri Vivekananda Vidya Kendra"
+              alt={portal !== "director" && isState ? "Swamy Vivekananda Vidya Kendra" : "Sri Vivekananda Vidya Kendra"}
               className="w-10 h-10 rounded-full object-contain bg-amber-500/10 p-0.5 border border-amber-500/30 shrink-0"
             />
           </Link>
           <div className="overflow-hidden">
             <span className="text-xs font-bold text-white tracking-tight block truncate">
-              SRI VIVEKANANDA
+              {portal !== "director" && isState ? "SWAMY VIVEKANANDA" : "SRI VIVEKANANDA"}
             </span>
             <div className="flex items-center gap-1.5">
               <span
@@ -272,13 +272,13 @@ export default function PortalSidebar({ portal, isOpen = false, onClose }: Porta
             <Link href="/" title="School Homepage">
               <img
                 src="/images/svvk-logo.png"
-                alt="Sri Vivekananda Vidya Kendra"
+                alt={portal !== "director" && isState ? "Swamy Vivekananda Vidya Kendra" : "Sri Vivekananda Vidya Kendra"}
                 className="w-9 h-9 rounded-full object-contain bg-amber-500/10 p-0.5 border border-amber-500/30 shrink-0"
               />
             </Link>
             <div className="overflow-hidden">
               <span className="text-xs font-bold text-white tracking-tight block truncate">
-                SRI VIVEKANANDA
+                {portal !== "director" && isState ? "SWAMY VIVEKANANDA" : "SRI VIVEKANANDA"}
               </span>
               <div className="flex items-center gap-1.5">
                 <span className={`inline-block text-[9px] px-1.5 py-0.2 rounded font-semibold border ${badge.color}`}>

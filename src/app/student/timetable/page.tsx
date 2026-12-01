@@ -3,7 +3,7 @@
 import React from "react";
 import PortalLayout from "@/components/layout/PortalLayout";
 import { Calendar, Clock, MapPin } from "lucide-react";
-import { DEMO_TIMETABLE_TODAY } from "@/lib/mock-data";
+import { getTimetableByBoard } from "@/lib/mock-data";
 import { useBoard } from "@/lib/board-context";
 
 export default function StudentTimetablePage() {
@@ -49,7 +49,7 @@ export default function StudentTimetablePage() {
         </div>
 
         <div className="divide-y divide-slate-100 text-xs">
-          {DEMO_TIMETABLE_TODAY.map((p) => (
+          {getTimetableByBoard(board).map((p) => (
             <div key={p.period} className="p-4 flex items-center justify-between hover:bg-slate-50/70">
               <div className="flex items-center gap-4">
                 <span className="w-10 h-10 rounded-xl bg-blue-50 text-blue-700 font-bold flex items-center justify-center text-sm">

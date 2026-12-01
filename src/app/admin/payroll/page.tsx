@@ -4,17 +4,21 @@ import React, { useState } from "react";
 import PortalLayout from "@/components/layout/PortalLayout";
 import { DollarSign, Clock, CheckCircle2, XCircle, FileText, Search, Printer, Shield, UserCheck } from "lucide-react";
 import { IMPORTED_STAFF } from "@/lib/imported-staff";
+import { STATE_IMPORTED_STAFF } from "@/lib/state-staff";
+import { useBoard } from "@/lib/board-context";
 
 export default function AdminPayrollPage() {
+  const { board } = useBoard();
+  const isState = board === "state";
   const [activeTab, setActiveTab] = useState<"LEAVES" | "PAYROLL">("LEAVES");
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedPayslipStaff, setSelectedPayslipStaff] = useState<any | null>(null);
 
   const [leaveRequests, setLeaveRequests] = useState([
-    { id: "LV-2026-081", staffName: "Geetha Rajesh K", role: "Assit Teacher", department: "Teaching Faculty", leaveType: "Casual Leave (CL)", fromDate: "14 Nov 2026", toDate: "15 Nov 2026", days: 2, reason: "Family Function", status: "PENDING" },
-    { id: "LV-2026-082", staffName: "Shobha S B", role: "Assit Teacher", department: "Teaching Faculty", leaveType: "Medical Leave (ML)", fromDate: "10 Nov 2026", toDate: "12 Nov 2026", days: 3, reason: "Viral Fever with Doctor Cert", status: "APPROVED" },
-    { id: "LV-2026-083", staffName: "N.Radhamani", role: "Clerk", department: "Administrative Staff", leaveType: "Earned Leave (EL)", fromDate: "18 Nov 2026", toDate: "20 Nov 2026", days: 3, reason: "Personal Work", status: "PENDING" },
-    { id: "LV-2026-084", staffName: "Navaneetha", role: "Attender", department: "Support Staff", leaveType: "Casual Leave (CL)", fromDate: "08 Nov 2026", toDate: "08 Nov 2026", days: 1, reason: "Medical Appointment", status: "APPROVED" },
+    { id: "LV-2026-081", staffName: "Nalini N", role: "PRT", department: "Teaching Faculty", leaveType: "Casual Leave (CL)", fromDate: "14 Nov 2026", toDate: "15 Nov 2026", days: 2, reason: "Family Function", status: "PENDING" },
+    { id: "LV-2026-082", staffName: "Ashwini A", role: "TGT", department: "Teaching Faculty", leaveType: "Medical Leave (ML)", fromDate: "10 Nov 2026", toDate: "12 Nov 2026", days: 3, reason: "Viral Fever with Doctor Cert", status: "APPROVED" },
+    { id: "LV-2026-083", staffName: "Radhamani", role: "Clerk", department: "Administrative Staff", leaveType: "Earned Leave (EL)", fromDate: "18 Nov 2026", toDate: "20 Nov 2026", days: 3, reason: "Personal Work", status: "PENDING" },
+    { id: "LV-2026-084", staffName: "Ramya G", role: "Admin", department: "Administrative Staff", leaveType: "Casual Leave (CL)", fromDate: "08 Nov 2026", toDate: "08 Nov 2026", days: 1, reason: "Medical Appointment", status: "APPROVED" },
   ]);
 
   const handleApprove = (id: string) => {
@@ -29,15 +33,16 @@ export default function AdminPayrollPage() {
     );
   };
 
-  const staffRoster = IMPORTED_STAFF.slice(0, 15);
+  const boardStaff = isState ? STATE_IMPORTED_STAFF : IMPORTED_STAFF;
+  const staffRoster = boardStaff.slice(0, 15);
 
   return (
     <PortalLayout
       portal="admin"
-      userName="Dr. Sunitha Radhakrishnan"
-      userRole="Principal & School Admin"
-      userHumanId="ADM-INS000001-000001"
-      institutionName="DPS Bengaluru North"
+      userName={isState ? "Shri Mahadevappa Kulkarni" : "Dr. Sunitha Radhakrishnan"}
+      userRole={isState ? "Headmaster & State Board Admin" : "Principal & CBSE Admin"}
+      userHumanId={isState ? "ADM-STATE-000001" : "ADM-CBSE-000001"}
+      institutionName={isState ? "Swamy Vivekananda Vidya Kendra (State Board)" : "Sri Vivekananda Vidya Kendra (CBSE)"}
       academicYear="AY-2026-2027"
     >
       {/* Header */}
@@ -46,7 +51,7 @@ export default function AdminPayrollPage() {
           <div className="flex items-center gap-2">
             <h1 className="text-2xl font-extrabold text-slate-900 tracking-tight">Staff Leaves & Payroll Console</h1>
             <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 border border-emerald-200">
-              148 Staff Enrolled
+              {boardStaff.length} Staff Enrolled
             </span>
           </div>
           <p className="text-xs text-slate-500 mt-1">

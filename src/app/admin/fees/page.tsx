@@ -1,16 +1,21 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import PortalLayout from "@/components/layout/PortalLayout";
 import { CreditCard, Plus, CheckCircle2, QrCode, Search, DollarSign, Printer } from "lucide-react";
-import { DEMO_STUDENTS } from "@/lib/mock-data";
+import { getStudentsByBoard } from "@/lib/mock-data";
 import { useBoard } from "@/lib/board-context";
 
 export default function AdminFeesPage() {
   const { board } = useBoard();
   const isState = board === "state";
-  const [studentsList, setStudentsList] = useState(DEMO_STUDENTS);
+  const [studentsList, setStudentsList] = useState(() => getStudentsByBoard(board));
   const [activeReceipt, setActiveReceipt] = useState<any | null>(null);
+
+  useEffect(() => {
+    setStudentsList(getStudentsByBoard(board));
+    setActiveReceipt(null);
+  }, [board]);
 
   const handlePayFee = (id: string) => {
     setStudentsList(
@@ -42,7 +47,7 @@ export default function AdminFeesPage() {
       userName={adminName}
       userRole={adminRole}
       userHumanId={adminId}
-      institutionName={`Sri Vivekananda Vidya Kendra (${isState ? "State Board" : "CBSE"})`}
+      institutionName={isState ? "Swamy Vivekananda Vidya Kendra (State Board)" : "Sri Vivekananda Vidya Kendra (CBSE)"}
       academicYear="AY-2026-2027"
     >
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
@@ -140,7 +145,9 @@ export default function AdminFeesPage() {
               <span className={`text-[10px] font-bold uppercase ${isState ? "text-emerald-700" : "text-blue-700"}`}>
                 {isState ? "Karnataka State Board (KSEAB) · Hoskote" : "CBSE Affil: 830680 · Hoskote"}
               </span>
-              <h3 className="text-base font-extrabold text-slate-900">Sri Vivekananda Vidya Kendra</h3>
+              <h3 className="text-base font-extrabold text-slate-900">
+                {isState ? "Swamy Vivekananda Vidya Kendra" : "Sri Vivekananda Vidya Kendra"}
+              </h3>
               <p className="text-xs font-mono text-emerald-700 font-bold">{activeReceipt.receiptNo}</p>
             </div>
 

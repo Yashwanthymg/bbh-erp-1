@@ -3,11 +3,14 @@
 import React, { useState } from "react";
 import PortalLayout from "@/components/layout/PortalLayout";
 import { Calendar, Sparkles, CheckCircle2, Clock, Users, ArrowRight } from "lucide-react";
-import { DEMO_TIMETABLE_TODAY } from "@/lib/mock-data";
+import { getTimetableByBoard } from "@/lib/mock-data";
 import { AiEngine } from "@/lib/ai-engine";
+import { useBoard } from "@/lib/board-context";
 
 export default function AdminTimetablePage() {
-  const [selectedClass, setSelectedClass] = useState("Class 10-A");
+  const { board } = useBoard();
+  const isState = board === "state";
+  const [selectedClass, setSelectedClass] = useState(isState ? "Standard 8-EM" : "Class 10-A");
   const [aiGenerating, setAiGenerating] = useState(false);
   const [aiResult, setAiResult] = useState<any | null>(null);
 
@@ -90,7 +93,7 @@ export default function AdminTimetablePage() {
         </div>
 
         <div className="divide-y divide-slate-100 text-xs">
-          {DEMO_TIMETABLE_TODAY.map((p) => (
+          {getTimetableByBoard(board).map((p) => (
             <div key={p.period} className="p-4 flex items-center justify-between hover:bg-slate-50/70">
               <div className="flex items-center gap-4">
                 <div className="w-10 h-10 rounded-xl bg-blue-50 text-blue-700 flex flex-col items-center justify-center font-bold">

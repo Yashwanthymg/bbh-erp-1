@@ -1,35 +1,58 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import PortalLayout from "@/components/layout/PortalLayout";
 import { Clock, Calendar, CheckCircle2, MessageSquare, Plus, AlertCircle, Search, UserCheck, Video, MapPin, Filter } from "lucide-react";
-import { DEMO_STUDENTS } from "@/lib/mock-data";
+import { getStudentsByBoard } from "@/lib/mock-data";
+import { useBoard } from "@/lib/board-context";
 
 export default function AdminPtmPage() {
+  const { board } = useBoard();
+  const isState = board === "state";
   const [activeTab, setActiveTab] = useState<"PTM" | "COMPLAINTS">("PTM");
   const [filterClass, setFilterClass] = useState("ALL");
 
-  const [ptmSlots, setPtmSlots] = useState([
-    { id: "ptm-01", studentName: DEMO_STUDENTS[0]?.fullName || "Aarav Kashyap", admissionNo: DEMO_STUDENTS[0]?.admissionNo || "ADM-001", className: "Class 10", parentName: "Manish Kashyap", teacher: "Ms. Ananya Sharma", time: "10:00 AM - 10:15 AM", date: "15 Nov 2026", mode: "In-Person (Room 204)", status: "CONFIRMED" },
-    { id: "ptm-02", studentName: DEMO_STUDENTS[1]?.fullName || "Diya Menon", admissionNo: DEMO_STUDENTS[1]?.admissionNo || "ADM-002", className: "Class 10", parentName: "Suresh Menon", teacher: "Ms. Ananya Sharma", time: "10:20 AM - 10:35 AM", date: "15 Nov 2026", mode: "Online (Google Meet)", status: "CONFIRMED" },
-    { id: "ptm-03", studentName: DEMO_STUDENTS[2]?.fullName || "Rohan Gupta", admissionNo: DEMO_STUDENTS[2]?.admissionNo || "ADM-003", className: "Class 8", parentName: "Sunil Gupta", teacher: "Mr. Vikram Rao", time: "11:00 AM - 11:15 AM", date: "15 Nov 2026", mode: "In-Person (Room 108)", status: "PENDING" },
-    { id: "ptm-04", studentName: DEMO_STUDENTS[3]?.fullName || "Ananya Iyer", admissionNo: DEMO_STUDENTS[3]?.admissionNo || "ADM-004", className: "Class 6", parentName: "Venkat Iyer", teacher: "Mrs. Meenakshi Sundaram", time: "02:00 PM - 02:15 PM", date: "16 Nov 2026", mode: "In-Person (Room 102)", status: "CONFIRMED" },
-    { id: "ptm-05", studentName: DEMO_STUDENTS[4]?.fullName || "Vihaan Reddy", admissionNo: DEMO_STUDENTS[4]?.admissionNo || "ADM-005", className: "Class 4", parentName: "Pradeep Reddy", teacher: "Ms. Priya Nair", time: "02:30 PM - 02:45 PM", date: "16 Nov 2026", mode: "Online (Google Meet)", status: "COMPLETED" },
-  ]);
+  const buildPtmSlots = (b: "state" | "cbse") => {
+    const stu = getStudentsByBoard(b);
+    const s0 = stu[0];
+    const s1 = stu[1] || stu[0];
+    const s2 = stu[2] || stu[0];
+    const s3 = stu[3] || stu[0];
+    const s4 = stu[4] || stu[0];
+    const tName = b === "state" ? "Mr. Ramesh Gowda" : "Ms. Ananya Sharma";
+    return [
+      { id: "ptm-01", studentName: s0?.fullName || "Student 1", admissionNo: s0?.admissionNo || "ADM-001", className: s0?.className || "Class 10", parentName: s0?.guardianName || "Parent 1", teacher: tName, time: "10:00 AM - 10:15 AM", date: "15 Nov 2026", mode: "In-Person (Room 204)", status: "CONFIRMED" },
+      { id: "ptm-02", studentName: s1?.fullName || "Student 2", admissionNo: s1?.admissionNo || "ADM-002", className: s1?.className || "Class 10", parentName: s1?.guardianName || "Parent 2", teacher: tName, time: "10:20 AM - 10:35 AM", date: "15 Nov 2026", mode: "Online (Google Meet)", status: "CONFIRMED" },
+      { id: "ptm-03", studentName: s2?.fullName || "Student 3", admissionNo: s2?.admissionNo || "ADM-003", className: s2?.className || "Class 8", parentName: s2?.guardianName || "Parent 3", teacher: b === "state" ? "Mr. Basavaraj Hiremath" : "Mr. Vikram Hegde", time: "11:00 AM - 11:15 AM", date: "15 Nov 2026", mode: "In-Person (Room 108)", status: "PENDING" },
+      { id: "ptm-04", studentName: s3?.fullName || "Student 4", admissionNo: s3?.admissionNo || "ADM-004", className: s3?.className || "Class 6", parentName: s3?.guardianName || "Parent 4", teacher: "Mrs. Meenakshi Sundaram", time: "02:00 PM - 02:15 PM", date: "16 Nov 2026", mode: "In-Person (Room 102)", status: "CONFIRMED" },
+      { id: "ptm-05", studentName: s4?.fullName || "Student 5", admissionNo: s4?.admissionNo || "ADM-005", className: s4?.className || "Class 4", parentName: s4?.guardianName || "Parent 5", teacher: "Ms. Priya Nair", time: "02:30 PM - 02:45 PM", date: "16 Nov 2026", mode: "Online (Google Meet)", status: "COMPLETED" },
+    ];
+  };
 
-  const [complaints, setComplaints] = useState([
-    { id: "TKT-8841", studentName: DEMO_STUDENTS[0]?.fullName || "Aarav Kashyap", category: "Transport & Bus Route", issue: "Bus #14 delayed by 15 mins at Sahakarnagar stop due to road work.", priority: "HIGH", status: "RESOLVED", assignedTo: "Transport Fleet In-charge", date: "10 Nov 2026" },
-    { id: "TKT-8842", studentName: DEMO_STUDENTS[5]?.fullName || "Aditi Sharma", category: "Canteen & Hygiene", issue: "Request for more hot drinking water dispensers near junior block.", priority: "MEDIUM", status: "IN_REVIEW", assignedTo: "Campus Operations Manager", date: "11 Nov 2026" },
-    { id: "TKT-8843", studentName: DEMO_STUDENTS[8]?.fullName || "Kavya Nair", category: "Academic & Homework", issue: "Clarification required on Term 2 Sanskrit project submission date.", priority: "LOW", status: "RESOLVED", assignedTo: "Class Teacher (8-EM)", date: "11 Nov 2026" },
-  ]);
+  const buildComplaints = (b: "state" | "cbse") => {
+    const stu = getStudentsByBoard(b);
+    return [
+      { id: "TKT-8841", studentName: stu[0]?.fullName || "Student 1", category: "Transport & Bus Route", issue: "Bus #14 delayed by 15 mins at Sahakarnagar stop due to road work.", priority: "HIGH", status: "RESOLVED", assignedTo: "Transport Fleet In-charge", date: "10 Nov 2026" },
+      { id: "TKT-8842", studentName: (stu[2] || stu[0])?.fullName || "Student 2", category: "Canteen & Hygiene", issue: "Request for more hot drinking water dispensers near junior block.", priority: "MEDIUM", status: "IN_REVIEW", assignedTo: "Campus Operations Manager", date: "11 Nov 2026" },
+      { id: "TKT-8843", studentName: (stu[4] || stu[0])?.fullName || "Student 3", category: "Academic & Homework", issue: b === "state" ? "Clarification required on Term 2 Kannada project submission date." : "Clarification required on Term 2 Sanskrit project submission date.", priority: "LOW", status: "RESOLVED", assignedTo: b === "state" ? "Class Teacher (8-EM)" : "Class Teacher (10-A)", date: "11 Nov 2026" },
+    ];
+  };
+
+  const [ptmSlots, setPtmSlots] = useState(() => buildPtmSlots(board));
+  const [complaints, setComplaints] = useState(() => buildComplaints(board));
+
+  useEffect(() => {
+    setPtmSlots(buildPtmSlots(board));
+    setComplaints(buildComplaints(board));
+  }, [board]);
 
   return (
     <PortalLayout
       portal="admin"
-      userName="Dr. Sunitha Radhakrishnan"
-      userRole="Principal & School Admin"
-      userHumanId="ADM-INS000001-000001"
-      institutionName="DPS Bengaluru North"
+      userName={isState ? "Shri Mahadevappa Kulkarni" : "Dr. Sunitha Radhakrishnan"}
+      userRole={isState ? "Headmaster & State Board Admin" : "Principal & CBSE Admin"}
+      userHumanId={isState ? "ADM-STATE-000001" : "ADM-CBSE-000001"}
+      institutionName={isState ? "Swamy Vivekananda Vidya Kendra (State Board)" : "Sri Vivekananda Vidya Kendra (CBSE)"}
       academicYear="AY-2026-2027"
     >
       {/* Header */}

@@ -1,15 +1,21 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import PortalLayout from "@/components/layout/PortalLayout";
 import { MessageSquare, Plus, Send, CheckCircle2, PhoneCall, Mail } from "lucide-react";
-import { DEMO_ANNOUNCEMENTS } from "@/lib/mock-data";
+import { getAnnouncementsByBoard } from "@/lib/mock-data";
+import { useBoard } from "@/lib/board-context";
 
 export default function AdminCommunicationPage() {
-  const [announcements, setAnnouncements] = useState(DEMO_ANNOUNCEMENTS);
+  const { board } = useBoard();
+  const [announcements, setAnnouncements] = useState(() => getAnnouncementsByBoard(board));
   const [modalOpen, setModalOpen] = useState(false);
   const [title, setTitle] = useState("");
   const [content, setContent] = useState("");
+
+  useEffect(() => {
+    setAnnouncements(getAnnouncementsByBoard(board));
+  }, [board]);
 
   const handleBroadcast = () => {
     if (!title) return;

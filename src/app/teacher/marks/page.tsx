@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import PortalLayout from "@/components/layout/PortalLayout";
 import { Award, CheckCircle2, Lock, Save } from "lucide-react";
-import { DEMO_STUDENTS } from "@/lib/mock-data";
+import { getStudentsByBoard } from "@/lib/mock-data";
 import { calculateBoardGrade } from "@/lib/board-engine";
 import { useBoard } from "@/lib/board-context";
 
@@ -46,7 +46,7 @@ export default function TeacherMarksPage() {
       userName={teacherName}
       userRole={teacherRole}
       userHumanId={teacherId}
-      institutionName={`Sri Vivekananda Vidya Kendra (${isState ? "State Board" : "CBSE"})`}
+      institutionName={isState ? "Swamy Vivekananda Vidya Kendra (State Board)" : "Sri Vivekananda Vidya Kendra (CBSE)"}
       academicYear="AY-2026-2027"
     >
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
@@ -108,14 +108,14 @@ export default function TeacherMarksPage() {
               <th className="p-4">Student</th>
               <th className="p-4">Theory (80 Max)</th>
               <th className="p-4">Internal (20 Max)</th>
-              <th className="p-4">Total (100)</th>
-              <th className="p-4">CBSE Grade</th>
+              <th className="p-4">Total ({maxPossible})</th>
+              <th className="p-4">{isState ? "State CCE Grade" : "CBSE Grade"}</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-slate-100 text-slate-700">
-            {DEMO_STUDENTS.map((stu) => {
-              const currentScore = marksState[stu.id] ?? 80;
-              const grade = calculateBoardGrade(currentScore, 100, "CBSE");
+            {getStudentsByBoard(board).map((stu) => {
+              const currentScore = marksState[stu.id] ?? (isState ? 95 : 80);
+              const grade = calculateBoardGrade(currentScore, maxPossible, isState ? "KARNATAKA_STATE_BOARD" : "CBSE");
 
               return (
                 <tr key={stu.id} className="hover:bg-slate-50/70">

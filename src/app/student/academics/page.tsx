@@ -17,7 +17,7 @@ export default function StudentAcademicsPage() {
       userName={report.studentName}
       userRole={`Student • ${report.className}`}
       userHumanId={isState ? "STU-STATE-000042" : "STU-CBSE-000012"}
-      institutionName={`Sri Vivekananda Vidya Kendra (${isState ? "State Board" : "CBSE"})`}
+      institutionName={isState ? "Swamy Vivekananda Vidya Kendra (State Board)" : "Sri Vivekananda Vidya Kendra (CBSE)"}
       academicYear="AY-2026-2027"
     >
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">

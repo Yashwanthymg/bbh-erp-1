@@ -23,15 +23,16 @@ import {
   Zap,
   Gamepad2,
 } from "lucide-react";
-import { DEMO_TIMETABLE_TODAY, DEMO_ANNOUNCEMENTS, DEMO_STUDENTS } from "@/lib/mock-data";
+import { getTimetableByBoard, getAnnouncementsByBoard, getStudentsByBoard } from "@/lib/mock-data";
 import { useBoard } from "@/lib/board-context";
 
 export default function StudentDashboard() {
   const { board } = useBoard();
   const isState = board === "state";
+  const boardStudents = getStudentsByBoard(board);
   const currentStudent = isState
-    ? DEMO_STUDENTS.find((s) => s.id === "stu-state-001") || DEMO_STUDENTS[0]
-    : DEMO_STUDENTS[1] || DEMO_STUDENTS[0];
+    ? boardStudents.find((s) => s.id === "stu-state-001") || boardStudents[0]
+    : boardStudents.find((s) => s.id === "stu-001") || boardStudents[0];
   const transport = currentStudent.transport;
 
   return (
@@ -40,7 +41,7 @@ export default function StudentDashboard() {
       userName={currentStudent.fullName}
       userRole={`Student • ${currentStudent.className}-${currentStudent.section}`}
       userHumanId={currentStudent.humanId}
-      institutionName={`Sri Vivekananda Vidya Kendra (${isState ? "State Board" : "CBSE"})`}
+      institutionName={isState ? "Swamy Vivekananda Vidya Kendra (State Board)" : "Sri Vivekananda Vidya Kendra (CBSE)"}
       academicYear="AY-2026-2027"
     >
       {/* Personalized Welcome Banner */}
@@ -232,7 +233,7 @@ export default function StudentDashboard() {
           </div>
 
           <div className="space-y-2.5 text-xs">
-            {DEMO_TIMETABLE_TODAY.slice(0, 5).map((p) => (
+            {getTimetableByBoard(board).slice(0, 5).map((p) => (
               <div key={p.period} className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between">
                 <div className="flex items-center gap-3">
                   <span className="w-8 h-8 rounded-lg bg-blue-100 text-blue-700 font-bold flex items-center justify-center text-xs">
@@ -257,7 +258,7 @@ export default function StudentDashboard() {
           <p className="text-xs text-slate-500 mb-4">Official school updates</p>
 
           <div className="space-y-3 text-xs">
-            {DEMO_ANNOUNCEMENTS.map((a) => (
+            {getAnnouncementsByBoard(board).map((a) => (
               <div key={a.id} className="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
                 <span className="text-[10px] text-blue-600 font-semibold block mb-0.5">{a.date}</span>
                 <h4 className="font-bold text-slate-900 leading-snug">{a.title}</h4>

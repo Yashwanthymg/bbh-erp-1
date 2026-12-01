@@ -31,13 +31,14 @@ import {
   Gauge,
   PhoneCall,
 } from "lucide-react";
-import { DEMO_STUDENTS } from "@/lib/mock-data";
+import { getStudentsByBoard } from "@/lib/mock-data";
 import { useBoard } from "@/lib/board-context";
 
 export default function StudentTransportPage() {
   const { board, getBoardName, getSchoolName } = useBoard();
+  const boardStudents = getStudentsByBoard(board);
   const [selectedStudentIndex, setSelectedStudentIndex] = useState(0);
-  const student = DEMO_STUDENTS[selectedStudentIndex];
+  const student = boardStudents[selectedStudentIndex] || boardStudents[0];
   const transport = student.transport;
 
   // Live telemetry state simulation
@@ -99,7 +100,7 @@ export default function StudentTransportPage() {
     },
     {
       stopNumber: 5,
-      name: "Sri Vivekananda Vidya Kendra Hoskote Campus Gate 1",
+      name: `${board === "state" ? "Swamy Vivekananda Vidya Kendra" : "Sri Vivekananda Vidya Kendra"} Hoskote Campus Gate 1`,
       scheduledTime: "08:25 AM",
       status: "DESTINATION",
       isStudentStop: false,

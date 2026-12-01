@@ -122,13 +122,13 @@ export default function StateBoardHomePage() {
             <Link href="/" title="Back to Home">
               <img
                 src="/images/svvk-logo.png"
-                alt="Sri Vivekananda Vidya Kendra Logo"
+                alt="Swamy Vivekananda Vidya Kendra Logo"
                 className="w-12 h-12 sm:w-14 sm:h-14 rounded-full object-contain border-2 border-emerald-500/30 shadow-md bg-emerald-50/50 shrink-0"
               />
             </Link>
             <div className="min-w-0">
               <span className="text-base sm:text-xl font-black tracking-tight text-slate-900 block leading-tight truncate">
-                SRI VIVEKANANDA VIDYA KENDRA
+                SWAMY VIVEKANANDA VIDYA KENDRA
               </span>
               <p className="text-[11px] text-emerald-800 font-bold tracking-tight truncate flex items-center gap-1.5">
                 <span className="w-2 h-2 rounded-full bg-emerald-600 shrink-0"></span>
@@ -168,7 +168,7 @@ export default function StateBoardHomePage() {
               <span>॥ विद्या ददाति विनयम् ॥ • Karnataka State Board</span>
             </div>
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 leading-[1.15]">
-              Sri Vivekananda{" "}
+              Swamy Vivekananda{" "}
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-700 via-teal-600 to-emerald-800">
                 Vidya Kendra
               </span>
@@ -321,7 +321,7 @@ export default function StateBoardHomePage() {
                   />
                   <div>
                     <span className="font-black text-sm text-slate-900 block leading-tight">
-                      SRI VIVEKANANDA VIDYA KENDRA
+                      SWAMY VIVEKANANDA VIDYA KENDRA
                     </span>
                     <span className="text-[10px] text-emerald-700 font-bold block">
                       Karnataka State Board Division · Hoskote
@@ -384,7 +384,7 @@ export default function StateBoardHomePage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
           <div className="flex items-center gap-2.5">
             <img src="/images/svvk-logo.png" alt="SVVK" className="w-6 h-6 rounded-full object-contain" />
-            <span className="font-semibold text-slate-800">Sri Vivekananda Vidya Kendra</span>
+            <span className="font-semibold text-slate-800">Swamy Vivekananda Vidya Kendra</span>
             <span>• Karnataka State Board • Hoskote</span>
           </div>
           <div>

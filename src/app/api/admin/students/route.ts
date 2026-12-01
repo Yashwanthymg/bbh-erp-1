@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getSession } from "@/lib/auth";
 import { IdEngine } from "@/lib/id-engine";
-import { DEMO_STUDENTS } from "@/lib/mock-data";
+import { DEMO_STUDENTS, getStudentsByBoard } from "@/lib/mock-data";
 
 export async function GET(req: NextRequest) {
   const session = await getSession(req);
@@ -9,10 +9,17 @@ export async function GET(req: NextRequest) {
     return NextResponse.json({ success: false, error: "Unauthorized access" }, { status: 403 });
   }
 
+  const isDirector = session.role === "DIRECTOR" || session.role === "PLATFORM_OWNER";
+  const activeBoard =
+    session.board ||
+    (req.cookies.get("school_erp_board")?.value === "state" ? "state" : "cbse");
+  const students = isDirector ? DEMO_STUDENTS : getStudentsByBoard(activeBoard);
+
   return NextResponse.json({
     success: true,
-    total: DEMO_STUDENTS.length,
-    students: DEMO_STUDENTS,
+    board: isDirector ? "all" : activeBoard,
+    total: students.length,
+    students,
   });
 }
 
@@ -24,7 +31,8 @@ export async function POST(req: NextRequest) {
 
   try {
     const body = await req.json();
-    const instId = session.institutionId || "inst-001";
+    const activeBoard = session.board === "state" ? "state" : "cbse";
+    const instId = activeBoard === "state" ? "inst-state" : (session.institutionId || "inst-cbse");
 
     // Generate atomic, collision-free human ID and admission number
     const humanId = await IdEngine.generateId(instId, "STUDENT", "INS-IND-000001");
@@ -36,7 +44,7 @@ export async function POST(req: NextRequest) {
       admissionNo,
       fullName: body.fullName || "New Student",
       className: body.className || "Class 10",
-      section: body.section || "A",
+      section: body.section || (activeBoard === "state" ? "EM" : "A"),
       rollNumber: body.rollNumber || (DEMO_STUDENTS.length + 1),
       gender: body.gender || "Male",
       dob: body.dob || "2010-01-01",
@@ -45,6 +53,7 @@ export async function POST(req: NextRequest) {
       guardianPhone: body.guardianPhone || "+91 98450 00000",
       guardianEmail: body.guardianEmail || "guardian@example.com",
       institutionId: instId,
+      board: activeBoard as "state" | "cbse",
       attendancePct: 100,
       overallGrade: "A1",
       feeStatus: "PENDING" as const,

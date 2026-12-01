@@ -1,22 +1,28 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import PortalLayout from "@/components/layout/PortalLayout";
 import { FileCheck, Search, Printer, Download, Award, CheckCircle2, Shield, QrCode, FileText, ArrowRight, UserCheck } from "lucide-react";
-import { DEMO_STUDENTS } from "@/lib/mock-data";
+import { getStudentsByBoard } from "@/lib/mock-data";
 import { useBoard } from "@/lib/board-context";
 
 export default function AdminCertificatesPage() {
   const { board } = useBoard();
   const isState = board === "state";
+  const boardStudents = getStudentsByBoard(board);
   const [searchTerm, setSearchTerm] = useState("");
   const [certType, setCertType] = useState<"BONAFIDE" | "TC" | "CHARACTER">("BONAFIDE");
-  const [selectedStudent, setSelectedStudent] = useState<any | null>(DEMO_STUDENTS[0] || null);
+  const [selectedStudent, setSelectedStudent] = useState<any | null>(boardStudents[0] || null);
+
+  useEffect(() => {
+    const list = getStudentsByBoard(board);
+    setSelectedStudent(list[0] || null);
+  }, [board]);
   const [tcReason, setTcReason] = useState("Parent Job Relocation");
   const [conduct, setConduct] = useState("Exemplary & Diligent");
   const [printModal, setPrintModal] = useState(false);
 
-  const filteredStudents = DEMO_STUDENTS.filter(
+  const filteredStudents = boardStudents.filter(
     (s: any) =>
       s.fullName.toLowerCase().includes(searchTerm.toLowerCase()) ||
       s.admissionNo.toLowerCase().includes(searchTerm.toLowerCase()) ||
@@ -37,7 +43,7 @@ export default function AdminCertificatesPage() {
       userName={adminName}
       userRole={adminRole}
       userHumanId={adminId}
-      institutionName={`Sri Vivekananda Vidya Kendra (${isState ? "State Board" : "CBSE"})`}
+      institutionName={isState ? "Swamy Vivekananda Vidya Kendra (State Board)" : "Sri Vivekananda Vidya Kendra (CBSE)"}
       academicYear="AY-2026-2027"
     >
       {/* Header */}
@@ -264,7 +270,9 @@ export default function AdminCertificatesPage() {
                 <img src="/images/svvk-logo.png" alt="SVVK" className="w-10 h-10 rounded-full object-contain mb-1" />
                 <span className="text-[9px] font-bold text-amber-800">॥ विद्या ददाति विनयम् ॥</span>
                 <span className="text-[9px] font-extrabold uppercase tracking-widest text-slate-500 block">Swamy Vivekananda Vidya Kendra Trust</span>
-                <h3 className="font-extrabold text-sm text-slate-900">SRI VIVEKANANDA VIDYA KENDRA</h3>
+                <h3 className="font-extrabold text-sm text-slate-900">
+                  {isState ? "SWAMY VIVEKANANDA VIDYA KENDRA" : "SRI VIVEKANANDA VIDYA KENDRA"}
+                </h3>
                 <p className="text-[10px] text-slate-500">
                   {isState
                     ? "Karnataka State Board (KSEAB) • Hoskote, Bengaluru Rural – 562114"
@@ -313,8 +321,14 @@ export default function AdminCertificatesPage() {
                 <img src="/images/svvk-logo.png" alt="SVVK" className="w-14 h-14 rounded-full object-contain mb-1 shadow-sm" />
                 <span className="text-[11px] font-bold text-amber-800">॥ विद्या ददाति विनयम् ॥</span>
                 <span className="text-[10px] uppercase font-bold tracking-widest text-slate-500">Managed by Swamy Vivekananda Vidya Kendra Trust</span>
-                <h2 className="text-2xl font-black text-slate-900 tracking-tight">SRI VIVEKANANDA VIDYA KENDRA</h2>
-                <p className="text-xs text-slate-600">Affiliated to CBSE, New Delhi – Affiliation No: 830680 | Hoskote, Bengaluru Rural – 562114</p>
+                <h2 className="text-2xl font-black text-slate-900 tracking-tight">
+                  {isState ? "SWAMY VIVEKANANDA VIDYA KENDRA" : "SRI VIVEKANANDA VIDYA KENDRA"}
+                </h2>
+                <p className="text-xs text-slate-600">
+                  {isState
+                    ? "Recognized by Karnataka State Board (KSEAB) | Hoskote, Bengaluru Rural – 562114"
+                    : "Affiliated to CBSE, New Delhi – Affiliation No: 830680 | Hoskote, Bengaluru Rural – 562114"}
+                </p>
               </div>
 
               <div className="inline-block border-y-2 border-slate-800 py-1.5 px-6 my-2">
@@ -326,10 +340,12 @@ export default function AdminCertificatesPage() {
               <div className="text-left text-xs text-slate-800 leading-loose space-y-3">
                 <p>
                   This is to certify that Master/Kumari <strong>{selectedStudent.fullName}</strong>, holding official Admission Number{" "}
-                  <strong className="font-mono text-blue-800">{selectedStudent.admissionNo}</strong>, is/was a bonafide student of Sri Vivekananda Vidya Kendra, Hoskote.
+                  <strong className="font-mono text-blue-800">{selectedStudent.admissionNo}</strong>, is/was a bonafide student of{" "}
+                  {isState ? "Swamy Vivekananda Vidya Kendra" : "Sri Vivekananda Vidya Kendra"}, Hoskote.
                 </p>
                 <p>
-                  According to school records, the student was enrolled in <strong>{selectedStudent.className} - {selectedStudent.section}</strong> for the academic session <strong>2026-2027</strong> under the Central Board of Secondary Education curriculum.
+                  According to school records, the student was enrolled in <strong>{selectedStudent.className} - {selectedStudent.section}</strong> for the academic session <strong>2026-2027</strong> under the{" "}
+                  {isState ? "Karnataka State Board (KSEAB)" : "Central Board of Secondary Education"} curriculum.
                 </p>
                 {certType === "TC" && (
                   <p>
@@ -351,9 +367,15 @@ export default function AdminCertificatesPage() {
                 </div>
 
                 <div className="text-center">
-                  <span className="font-bold text-slate-900 block text-xs">Principal</span>
-                  <span className="text-[10px] text-slate-500 block">Sri Vivekananda Vidya Kendra</span>
-                  <span className="text-[9px] font-mono text-slate-400 block">CBSE Affiliation: 830680</span>
+                  <span className="font-bold text-slate-900 block text-xs">
+                    {isState ? "Headmaster" : "Principal"}
+                  </span>
+                  <span className="text-[10px] text-slate-500 block">
+                    {isState ? "Swamy Vivekananda Vidya Kendra" : "Sri Vivekananda Vidya Kendra"}
+                  </span>
+                  <span className="text-[9px] font-mono text-slate-400 block">
+                    {isState ? "Karnataka State Board (KSEAB)" : "CBSE Affiliation: 830680"}
+                  </span>
                 </div>
               </div>
             </div>

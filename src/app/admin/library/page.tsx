@@ -1,21 +1,38 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import PortalLayout from "@/components/layout/PortalLayout";
 import { BookOpen, Search, Plus, CheckCircle2, AlertCircle, Clock, BookMarked, Filter } from "lucide-react";
-import { DEMO_STUDENTS } from "@/lib/mock-data";
+import { getStudentsByBoard } from "@/lib/mock-data";
+import { useBoard } from "@/lib/board-context";
 
 export default function AdminLibraryPage() {
+  const { board } = useBoard();
+  const isState = board === "state";
   const [activeTab, setActiveTab] = useState<"ISSUES" | "CATALOG">("ISSUES");
   const [searchTerm, setSearchTerm] = useState("");
 
-  const [activeCirculation, setActiveCirculation] = useState([
-    { id: "cir-01", bookTitle: "Concepts of Physics (Vol 1)", author: "Dr. H.C. Verma", studentName: DEMO_STUDENTS[0]?.fullName || "Aarav Kashyap", admissionNo: DEMO_STUDENTS[0]?.admissionNo || "ADM-001", className: "Class 10-A", issuedDate: "28 Oct 2026", dueDate: "18 Nov 2026", status: "ISSUED" },
-    { id: "cir-02", bookTitle: "Mathematics for Class 10 (R.D. Sharma)", author: "R.D. Sharma", studentName: DEMO_STUDENTS[1]?.fullName || "Diya Menon", admissionNo: DEMO_STUDENTS[1]?.admissionNo || "ADM-002", className: "Class 10-A", issuedDate: "15 Oct 2026", dueDate: "30 Oct 2026", status: "OVERDUE" },
-    { id: "cir-03", bookTitle: "NCERT Science Exemplar Class 9", author: "NCERT Editorial", studentName: DEMO_STUDENTS[2]?.fullName || "Rohan Gupta", admissionNo: DEMO_STUDENTS[2]?.admissionNo || "ADM-003", className: "Class 9-EM", issuedDate: "05 Nov 2026", dueDate: "20 Nov 2026", status: "ISSUED" },
-    { id: "cir-04", bookTitle: "Kannada Sahitya Sangraha", author: "Kuvempu Bhasha Bharati", studentName: DEMO_STUDENTS[3]?.fullName || "Ananya Iyer", admissionNo: DEMO_STUDENTS[3]?.admissionNo || "ADM-004", className: "Class 8-KM", issuedDate: "02 Nov 2026", dueDate: "17 Nov 2026", status: "ISSUED" },
-    { id: "cir-05", bookTitle: "India After Gandhi", author: "Ramachandra Guha", studentName: DEMO_STUDENTS[4]?.fullName || "Vihaan Reddy", admissionNo: DEMO_STUDENTS[4]?.admissionNo || "ADM-005", className: "Class 10-EM", issuedDate: "12 Oct 2026", dueDate: "26 Oct 2026", status: "RETURNED" },
-  ]);
+  const buildCirculation = (b: "state" | "cbse") => {
+    const stu = getStudentsByBoard(b);
+    const s0 = stu[0];
+    const s1 = stu[1] || stu[0];
+    const s2 = stu[2] || stu[0];
+    const s3 = stu[3] || stu[0];
+    const s4 = stu[4] || stu[0];
+    return [
+      { id: "cir-01", bookTitle: b === "state" ? "Kannada Sahitya Sangraha" : "Concepts of Physics (Vol 1)", author: b === "state" ? "Kuvempu Bhasha Bharati" : "Dr. H.C. Verma", studentName: s0?.fullName || "Student 1", admissionNo: s0?.admissionNo || "ADM-001", className: `${s0?.className || "Class 10"}-${s0?.section || "A"}`, issuedDate: "28 Oct 2026", dueDate: "18 Nov 2026", status: "ISSUED" },
+      { id: "cir-02", bookTitle: b === "state" ? "KSEAB Mathematics Workbook" : "Mathematics for Class 10 (R.D. Sharma)", author: b === "state" ? "KTBS Editorial" : "R.D. Sharma", studentName: s1?.fullName || "Student 2", admissionNo: s1?.admissionNo || "ADM-002", className: `${s1?.className || "Class 10"}-${s1?.section || "A"}`, issuedDate: "15 Oct 2026", dueDate: "30 Oct 2026", status: "OVERDUE" },
+      { id: "cir-03", bookTitle: b === "state" ? "Karnataka General Science" : "NCERT Science Exemplar Class 9", author: b === "state" ? "KTBS" : "NCERT Editorial", studentName: s2?.fullName || "Student 3", admissionNo: s2?.admissionNo || "ADM-003", className: `${s2?.className || "Class 9"}-${s2?.section || "A"}`, issuedDate: "05 Nov 2026", dueDate: "20 Nov 2026", status: "ISSUED" },
+      { id: "cir-04", bookTitle: b === "state" ? "Sirigannada Text & Grammar" : "NCERT Social Science Class 10", author: b === "state" ? "DSERT Karnataka" : "NCERT", studentName: s3?.fullName || "Student 4", admissionNo: s3?.admissionNo || "ADM-004", className: `${s3?.className || "Class 8"}-${s3?.section || "A"}`, issuedDate: "02 Nov 2026", dueDate: "17 Nov 2026", status: "ISSUED" },
+      { id: "cir-05", bookTitle: "India After Gandhi", author: "Ramachandra Guha", studentName: s4?.fullName || "Student 5", admissionNo: s4?.admissionNo || "ADM-005", className: `${s4?.className || "Class 10"}-${s4?.section || "A"}`, issuedDate: "12 Oct 2026", dueDate: "26 Oct 2026", status: "RETURNED" },
+    ];
+  };
+
+  const [activeCirculation, setActiveCirculation] = useState(() => buildCirculation(board));
+
+  useEffect(() => {
+    setActiveCirculation(buildCirculation(board));
+  }, [board]);
 
   const [catalog] = useState([
     { isbn: "978-81-7709-187-8", title: "Concepts of Physics (Vol 1)", author: "Dr. H.C. Verma", category: "Science / Physics", copies: 25, available: 18 },

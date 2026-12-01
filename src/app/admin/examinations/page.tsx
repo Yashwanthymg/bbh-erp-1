@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import PortalLayout from "@/components/layout/PortalLayout";
 import { Award, Plus, CheckCircle2, FileText, QrCode, Lock, Printer } from "lucide-react";
-import { DEMO_STUDENTS } from "@/lib/mock-data";
+import { getStudentsByBoard } from "@/lib/mock-data";
 import { calculateBoardGrade } from "@/lib/board-engine";
 import { useBoard } from "@/lib/board-context";
 
@@ -44,7 +44,7 @@ export default function AdminExaminationsPage() {
       userName={adminName}
       userRole={adminRole}
       userHumanId={adminId}
-      institutionName={`Sri Vivekananda Vidya Kendra (${isState ? "State Board" : "CBSE"})`}
+      institutionName={isState ? "Swamy Vivekananda Vidya Kendra (State Board)" : "Sri Vivekananda Vidya Kendra (CBSE)"}
       academicYear="AY-2026-2027"
     >
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
@@ -123,7 +123,7 @@ export default function AdminExaminationsPage() {
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100 text-slate-700">
-              {DEMO_STUDENTS.map((stu, i) => {
+              {getStudentsByBoard(board).map((stu, i) => {
                 const marks = [
                   i === 0 ? 94 : i === 1 ? 98 : i === 2 ? 78 : i === 3 ? 88 : 52,
                   i === 0 ? 96 : i === 1 ? 99 : i === 2 ? 82 : i === 3 ? 91 : 48,
@@ -132,7 +132,7 @@ export default function AdminExaminationsPage() {
                   i === 0 ? 95 : i === 1 ? 98 : i === 2 ? 84 : i === 3 ? 90 : 54,
                 ];
                 const total = marks.reduce((a, b) => a + b, 0);
-                const gradeInfo = calculateBoardGrade(total, 500, "CBSE");
+                const gradeInfo = calculateBoardGrade(total, 500, isState ? "KARNATAKA_STATE_BOARD" : "CBSE");
 
                 return (
                   <tr key={stu.id} className="hover:bg-slate-50/70">

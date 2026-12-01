@@ -38,25 +38,27 @@ const BoardContext = createContext<BoardContextType>({
 
 export function BoardProvider({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
-  const [board, setBoardState] = useState<BoardSlug>(() => {
-    if (typeof window !== "undefined") {
-      if (window.location.pathname.startsWith("/state")) return "state";
-      if (window.location.pathname.startsWith("/cbse")) return "cbse";
-      const stored = localStorage.getItem("svvk_active_board");
-      if (stored === "state" || stored === "cbse") return stored;
-    }
-    return "cbse";
-  });
+  // Initialize deterministically from pathname so SSR and initial client hydration match
+  const [board, setBoardState] = useState<BoardSlug>(() =>
+    pathname?.startsWith("/state") ? "state" : "cbse"
+  );
 
   useEffect(() => {
-    if (pathname?.startsWith("/state")) {
+    const params = new URLSearchParams(window.location.search);
+    const qBoard = params.get("board");
+    if (pathname?.startsWith("/state") || qBoard === "state") {
       setBoardState("state");
       localStorage.setItem("svvk_active_board", "state");
       document.cookie = "school_erp_board=state; path=/; max-age=604800";
-    } else if (pathname?.startsWith("/cbse")) {
+    } else if (pathname?.startsWith("/cbse") || qBoard === "cbse") {
       setBoardState("cbse");
       localStorage.setItem("svvk_active_board", "cbse");
       document.cookie = "school_erp_board=cbse; path=/; max-age=604800";
+    } else {
+      const stored = localStorage.getItem("svvk_active_board");
+      if (stored === "state" || stored === "cbse") {
+        setBoardState(stored);
+      }
     }
   }, [pathname]);
 
@@ -85,9 +87,14 @@ export function BoardProvider({ children }: { children: React.ReactNode }) {
     otherBoard: isState ? "cbse" : "state",
     otherBoardName: isState ? "CBSE Board" : "Karnataka State Board",
     otherBoardPrefix: isState ? "/cbse" : "/state",
-    schoolName: "Sri Vivekananda Vidya Kendra",
+    schoolName: isState
+      ? "Swamy Vivekananda Vidya Kendra"
+      : "Sri Vivekananda Vidya Kendra",
     getBoardName: () => (isState ? "Karnataka State Board" : "CBSE Board"),
-    getSchoolName: () => "Sri Vivekananda Vidya Kendra",
+    getSchoolName: () =>
+      isState
+        ? "Swamy Vivekananda Vidya Kendra"
+        : "Sri Vivekananda Vidya Kendra",
   };
 
   return <BoardContext.Provider value={value}>{children}</BoardContext.Provider>;
